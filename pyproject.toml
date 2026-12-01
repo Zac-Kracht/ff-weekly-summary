@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ff-weekly-summary"
+version = "0.1.0"
+description = "Build and deliver weekly fantasy football league summaries."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.30,<2",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.5,<1"]
+
+[project.scripts]
+ff-weekly-summary = "ff_weekly_summary.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
