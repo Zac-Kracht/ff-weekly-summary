@@ -34,7 +34,7 @@ python -m pip install -e ".[dev]"
 cp .env.example .env
 ```
 
-Edit `.env` and set `ESPN_LEAGUE_ID` to your ESPN league ID and `ESPN_SEASON` to the season year. These values are required; the project does not default to a particular league or season. For private ESPN leagues, set `ESPN_SWID` and `ESPN_S2` using your own ESPN cookies. Set `LLM_API_KEY` to use LLM modes and `GROUPME_BOT_ID` to use GroupMe delivery. Keep `.env` private and out of version control. Treat ESPN cookies, the LLM API key, and the GroupMe bot ID as credentials; do not commit or share them. Anyone with your bot ID may be able to post to the GroupMe group assigned to that bot.
+Edit `.env` and set `ESPN_LEAGUE_ID` to your ESPN league ID and `ESPN_SEASON` to the season year. These values are required; the project does not default to a particular league or season. The league must be publicly viewable for the CLI to access it without ESPN cookies. For private ESPN leagues, set `ESPN_SWID` and `ESPN_S2` using your own ESPN cookies. Set `LLM_API_KEY` to use LLM modes and `GROUPME_BOT_ID` to use GroupMe delivery. Keep `.env` private and out of version control. Treat ESPN cookies, the LLM API key, and the GroupMe bot ID as credentials; do not commit or share them. Anyone with your bot ID may be able to post to the GroupMe group assigned to that bot.
 
 LLM modes send the prompt and its included league data to OpenAI to generate the recap. This data can include owner and team names, scores, standings, and player rosters. Review the data and your provider's terms before using an LLM with a league.
 
